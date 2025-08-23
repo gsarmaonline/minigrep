@@ -10,9 +10,11 @@ fn main() {
         process::exit(-1);
     });
 
-    let server_obj: server::Server = server::Server::new(config_obj);
-    server_obj.run().unwrap_or_else(|err| {
-        println!("Application error: {}", err);
-        process::exit(1);
-    });
+    let server_obj: server::serve::Server = server::serve::Server::new(config_obj);
+    server_obj
+        .run(String::from(&args[1]))
+        .unwrap_or_else(|err| {
+            println!("Application error: {}", err);
+            process::exit(1);
+        });
 }

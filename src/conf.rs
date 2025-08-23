@@ -1,7 +1,7 @@
-use std::{error::Error, fs};
+use std::{clone, error::Error, fs};
 
+#[derive(Clone)]
 pub struct Config {
-    pub query: String,
     pub file_path: String,
     pub content: String,
 }
@@ -12,7 +12,6 @@ impl Config {
             return Err("not enough arguments".to_owned().into());
         }
         let mut config = Config {
-            query: args[1].clone(),
             file_path: args[2].clone(),
             content: String::new(),
         };
